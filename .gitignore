@@ -1,3 +1,6 @@
 __pycache__/
 .ipynb_checkpoints/
 *.html
+DATOS/
+*.gz
+.ipynb_checkpoints/
