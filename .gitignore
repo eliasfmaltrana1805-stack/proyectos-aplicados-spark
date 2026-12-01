@@ -4,3 +4,12 @@ __pycache__/
 DATOS/
 *.gz
 .ipynb_checkpoints/
+
+# Datasets pesados y carpetas temporales de Spark (Proyecto 4)
+DATOS/
+ENTRADA/
+*.gz
+*.log
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
