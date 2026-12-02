@@ -16,3 +16,5 @@ Este proyecto procesa un registro real de accesos de servidor web en formato Apa
 1. Descargar el dataset:
    `mkdir -p DATOS && wget "https://raw.githubusercontent.com/josepgarcia/datos/main/access_log.gz" -P ./DATOS`
 2. Ejecutar las celdas secuencialmente en Jupyter Notebook o JupyterLab.
+
+Revisado por Elias Maltrana.
