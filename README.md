@@ -1,22 +1,18 @@
-# Proyecto 4: Logs de un Servidor Web (Spark)
+# Proyecto 4: Análisis de Logs de un Servidor Web con Apache Spark
 
-Autor: Elias Francisco Maltrana Luna · Proyecto del módulo *Proyectos Aplicados* (RDD, DataFrames, Window Functions, Structured Streaming) · Dataset: `access_log.gz` de `github.com/josepgarcia/datos`
+Este proyecto procesa un registro real de accesos de servidor web en formato Apache Common Log (~4.47 millones de líneas) utilizando PySpark para detectar patrones de tráfico, errores HTTP y posibles abusos.
 
-Procesa un log real de accesos Apache (4.477.843 líneas): errores, IPs sospechosas y tráfico por hora, con el bonus en Structured Streaming.
+## Objetivos y Funcionalidades Implementadas
 
-| Archivo | Contenido |
-|---|---|
-| `P4_Logs_Servidor_Web/P4_Logs_Servidor_Web.ipynb` | Notebook ejecutado, con todas las salidas |
-| `P4_Logs_Servidor_Web/P4_Logs_Servidor_Web.pdf` | Exportación a PDF para Classroom |
-| `P4_Logs_Servidor_Web/README.md` | Técnicas, resultados y cómo ejecutarlo |
-| `build_p4.py`, `nbtools.py` | Generan el notebook (regenerar borra las salidas guardadas) |
-| `run_nb.sh`, `export_pdf.py` | Ejecutan el notebook y lo exportan a PDF (nbconvert → HTML → Chrome headless, sin LaTeX) |
+1. **Carga y Parseo con RDDs:** Lectura directa del archivo comprimido (`access_log.gz`) y extracción de campos (`ip`, `fecha`, `metodo`, `ruta`, `protocolo`, `status`, `bytes`) mediante expresiones regulares (`re.match`), descartando registros mal formados.
+2. **Estructuración en DataFrames:** Conversión del RDD limpio a un Spark DataFrame tipado (`status` y `bytes` como enteros).
+3. **Top 10 Rutas con Errores (4xx / 5xx):** Agrupación por `ruta` y código de estado para identificar los endpoints con mayor tasa de fallos.
+4. **Detección de IPs Sospechosas (Window Functions):** Cálculo del total de peticiones y porcentaje de errores por dirección IP, marcando como sospechosas aquellas con más de 100 peticiones y más del 50% de respuestas con error.
+5. **Histograma de Tráfico por Hora:** Extracción de la hora del timestamp para analizar la distribución temporal de las peticiones.
+6. **Bonus — Structured Streaming:** Procesamiento incremental mediante `readStream` sobre micro-lotes en la carpeta `ENTRADA/` con trigger de `10 seconds`.
 
-## Entorno
-Python 3.11 · PySpark 4.3.0 · Java 17 · kernel de Jupyter `rdd-env` · ~6 GB de RAM. El notebook descarga el dataset con `wget` a `DATOS/` (no se sube al repo).
+## Ejecución
 
-## Resultados clave
-- 4.453.375 líneas parseadas; 24.468 descartadas (0,546 %).
-- 84.888 peticiones con error, todas 4xx. Top: `/robots.txt` 404 (51.975).
-- 62 IPs sospechosas (> 100 peticiones y > 50 % de errores) de 333.917.
-- Hora con más tráfico: 08h (324.449). El streaming da exactamente el mismo resultado que el batch.
+1. Descargar el dataset:
+   `mkdir -p DATOS && wget "https://raw.githubusercontent.com/josepgarcia/datos/main/access_log.gz" -P ./DATOS`
+2. Ejecutar las celdas secuencialmente en Jupyter Notebook o JupyterLab.
