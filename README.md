@@ -1,5 +1,7 @@
 # Proyecto 4: Análisis de Logs de un Servidor Web con Apache Spark
 
+Autores: Elias Francisco Maltrana Luna · Alejandro Jiménez Reyes · Ricardo Alarcón Barragán · Emmanuel Hernández Alfonso
+
 Este proyecto procesa un registro real de accesos de servidor web en formato Apache Common Log (~4.47 millones de líneas) utilizando PySpark para detectar patrones de tráfico, errores HTTP y posibles abusos.
 
 ## Objetivos y Funcionalidades Implementadas

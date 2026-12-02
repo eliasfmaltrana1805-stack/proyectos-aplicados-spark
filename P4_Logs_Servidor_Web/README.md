@@ -1,6 +1,6 @@
 # Proyecto 4: Logs de un Servidor Web
 
-Autor: Elias Francisco Maltrana Luna
+Autores: Elias Francisco Maltrana Luna · Alejandro Jiménez Reyes · Ricardo Alarcón Barragán · Emmanuel Hernández Alfonso
 
 Procesado de un log real Apache (4.477.843 líneas): errores, IPs sospechosas y tráfico por hora, con el bonus en Structured Streaming.
 

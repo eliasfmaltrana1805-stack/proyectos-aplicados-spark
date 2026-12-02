@@ -5,7 +5,7 @@ cells.append(md('''
 # Proyecto 4: Logs de un Servidor Web
 **Parseo con RDDs + regex, DataFrames, agregaciones, Window Functions y (bonus) Structured Streaming**
 
-Autor: Elias Francisco Maltrana Luna · Dataset: `access_log.gz` — 4.477.843 líneas en Apache Common Log Format (`github.com/josepgarcia/datos`)
+Autores: Elias Francisco Maltrana Luna · Alejandro Jiménez Reyes · Ricardo Alarcón Barragán · Emmanuel Hernández Alfonso · Dataset: `access_log.gz` — 4.477.843 líneas en Apache Common Log Format (`github.com/josepgarcia/datos`)
 
 **Objetivos de aprendizaje**
 - Parseo de texto no estructurado con RDDs y expresiones regulares.
